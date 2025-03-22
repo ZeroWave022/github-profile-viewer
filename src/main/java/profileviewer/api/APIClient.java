@@ -24,8 +24,21 @@ public class APIClient {
         this.headers = new String[] { "Accept", "application/vnd.github+json", "Authorization", bearerHeader };
     }
 
-    public List<Repository> getUserRepos(String user) throws IOException, InterruptedException {
-        URI uri = URI.create(String.format("https://api.github.com/users/%s/repos", user));
+    public User getUser(String username) throws IOException, InterruptedException {
+        URI uri = URI.create(String.format("https://api.github.com/users/%s", username));
+        HttpRequest request = HttpRequest
+                .newBuilder(uri)
+                .headers(headers)
+                .GET()
+                .build();
+        HttpResponse<String> response = this.client.send(request, BodyHandlers.ofString());
+
+        return mapper.readValue(response.body(), new TypeReference<User>() {
+        });
+    }
+
+    public List<Repository> getUserRepos(String username) throws IOException, InterruptedException {
+        URI uri = URI.create(String.format("https://api.github.com/users/%s/repos", username));
         HttpRequest request = HttpRequest
                 .newBuilder(uri)
                 .headers(headers)
@@ -39,10 +52,12 @@ public class APIClient {
 
     public static void main(String[] args) throws IOException, InterruptedException {
         APIClient api = new APIClient();
+        String username = "ZeroWave022";
 
-        List<Repository> repos = api.getUserRepos("ZeroWave022");
+        User user = api.getUser(username);
+        List<Repository> repos = api.getUserRepos(username);
 
+        System.out.println(user);
         System.out.println(repos.get(0));
-
     }
 }
