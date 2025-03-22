@@ -1,0 +1,27 @@
+package profileviewer.api;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class Repository {
+    @JsonProperty("full_name")
+    private String name;
+
+    @JsonProperty("html_url")
+    private String url;
+
+    @JsonProperty("stargazers_count")
+    private Integer stargazers;
+
+    private Integer size;
+
+    @JsonProperty("forks_count")
+    private Integer forks;
+
+    @Override
+    public String toString() {
+        return String.format("[Repository: %s | Stars: %d | Forks: %d | Size: %d kB]", name, stargazers, forks,
+                size);
+    }
+}
