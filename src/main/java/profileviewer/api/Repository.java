@@ -24,4 +24,25 @@ public class Repository {
         return String.format("[Repository: %s | Stars: %d | Forks: %d | Size: %d kB]", name, stargazers, forks,
                 size);
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getUrl() {
+        return url;
+    }
+
+    public Integer getStargazers() {
+        return stargazers;
+    }
+
+    public Integer getSize() {
+        return size;
+    }
+
+    public Integer getForks() {
+        return forks;
+    }
+
 }
