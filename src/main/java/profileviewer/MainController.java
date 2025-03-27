@@ -19,7 +19,6 @@ import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
-import profileviewer.api.APIClient;
 import profileviewer.api.Repository;
 import profileviewer.api.User;
 
@@ -65,9 +64,9 @@ public class MainController {
 
     private String starSvg;
 
-    private APIClient client = new APIClient();
+    private final UserModel userModel = new UserModel("octocat");
 
-    public MainController() throws IOException {
+    public MainController() throws IOException, InterruptedException {
     }
 
     private void showUserData(User user, List<Repository> repos) {
@@ -83,10 +82,8 @@ public class MainController {
     }
 
     public void handleSearch() throws IOException, InterruptedException {
-        String username = searchField.getText();
-        User user = client.getUser(username);
-        List<Repository> repos = client.getUserRepos(username);
-        showUserData(user, repos);
+        userModel.setUsername(searchField.getText());
+        showUserData(userModel.getUser(), userModel.getRepos());
     }
 
     private void addRepository(Repository repo) {
@@ -115,15 +112,13 @@ public class MainController {
     @FXML
     public void initialize() throws IOException, InterruptedException {
         searchField.setText("octocat");
-        User octocat = client.getUser("octocat");
-        List<Repository> repos = client.getUserRepos("octocat");
-        showUserData(octocat, repos);
+        showUserData(userModel.getUser(), userModel.getRepos());
 
         Properties config = new Properties();
         config.load(MainController.class.getResourceAsStream("/profileviewer/svgs.properties"));
         this.starSvg = config.getProperty("starIcon");
 
-        for (Repository repo : repos) {
+        for (Repository repo : userModel.getRepos()) {
             this.addRepository(repo);
         }
     }
