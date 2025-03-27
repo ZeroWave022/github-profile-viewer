@@ -2,9 +2,10 @@
     "configurations": [
         {
             "type": "java",
-            "name": "Launch Current File",
+            "name": "Launch Java App",
             "request": "launch",
-            "mainClass": "${file}"
-        },
+            "mainClass": "profileviewer/profileviewer.App",
+            "projectName": "profileviewer"
+        }
     ]
 }

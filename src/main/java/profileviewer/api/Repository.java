@@ -19,6 +19,8 @@ public class Repository {
     @JsonProperty("forks_count")
     private Integer forks;
 
+    private String language;
+
     @Override
     public String toString() {
         return String.format("[Repository: %s | Stars: %d | Forks: %d | Size: %d kB]", name, stargazers, forks,
@@ -45,4 +47,7 @@ public class Repository {
         return forks;
     }
 
+    public String getLanguage() {
+        return language;
+    }
 }
