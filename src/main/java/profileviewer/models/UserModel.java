@@ -1,4 +1,4 @@
-package profileviewer;
+package profileviewer.models;
 
 import java.io.IOException;
 import java.util.List;

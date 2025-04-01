@@ -1,4 +1,4 @@
-package profileviewer;
+package profileviewer.controllers;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -16,6 +16,7 @@ import javafx.scene.text.Text;
 import profileviewer.api.Repository;
 import profileviewer.api.User;
 import profileviewer.components.RepositoryInfo;
+import profileviewer.models.UserModel;
 
 public class MainController {
     @FXML

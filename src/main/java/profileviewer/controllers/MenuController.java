@@ -1,9 +1,10 @@
-package profileviewer;
+package profileviewer.controllers;
 
 import java.io.IOException;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import profileviewer.App;
 
 public class MenuController {
     @FXML
