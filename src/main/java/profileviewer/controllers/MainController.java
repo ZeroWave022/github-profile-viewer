@@ -58,8 +58,7 @@ public class MainController {
 
     public void handleSearch() throws IOException, InterruptedException {
         userModel.setUsername(searchField.getText());
-        showUserData(userModel.getUser(), userModel.getRepos());
-        updateRepositories();
+        this.updateUI();
     }
 
     private void updateRepositories() throws IOException {
@@ -73,10 +72,13 @@ public class MainController {
         this.repositoriesParent.getChildren().addAll(this.repos);
     }
 
-    @FXML
-    public void initialize() throws IOException, InterruptedException {
-        searchField.setText("octocat");
+    private void updateUI() throws IOException {
         showUserData(userModel.getUser(), userModel.getRepos());
         updateRepositories();
+    }
+
+    @FXML
+    public void initialize() throws IOException, InterruptedException {
+        this.updateUI();
     }
 }
