@@ -14,7 +14,7 @@ import profileviewer.api.APIClient;
 import profileviewer.api.User;
 
 public class StorageManager {
-    private static final List<String> COLUMN_NAMES = List.of("id", "avatarUrl", "url",
+    private static final List<String> COLUMN_NAMES = List.of("id", "username", "avatarUrl", "url",
             "name", "company", "location",
             "email", "publicRepos", "followers",
             "following", "following", "createdAt", "updatedAt");
@@ -43,8 +43,8 @@ public class StorageManager {
             for (String line : lines) {
                 String[] userData = line.split(",");
                 users.add(new User(userData[0], userData[1], userData[2], userData[3], userData[4], userData[5],
-                        userData[6], Integer.valueOf(userData[7]), Integer.valueOf(userData[8]),
-                        Integer.valueOf(userData[9]), userData[10], userData[11]));
+                        userData[6], userData[7], Integer.valueOf(userData[8]), Integer.valueOf(userData[9]),
+                        Integer.valueOf(userData[10]), userData[11], userData[12]));
             }
 
             return users;

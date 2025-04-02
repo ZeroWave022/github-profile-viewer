@@ -10,6 +10,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class User {
     private String id;
 
+    @JsonProperty("login")
+    private String username;
+
     @JsonProperty("avatar_url")
     private String avatarUrl;
 
@@ -40,7 +43,8 @@ public class User {
     protected User() {
     }
 
-    public User(String id, String avatarUrl, String url, String name, String company, String location, String email,
+    public User(String id, String username, String avatarUrl, String url, String name, String company, String location,
+            String email,
             Integer publicRepos, Integer followers, Integer following, String createdAt, String updatedAt) {
         this.id = id;
         this.avatarUrl = avatarUrl;
@@ -60,7 +64,7 @@ public class User {
     public String toString() {
         return String.format(
                 "[User: %s | Company: %s | Location: %s | Email: %s | publicRepos: %d | Followers: %d | Following: %d | Joined at: %s",
-                name, company, location, email, publicRepos, followers, following, createdAt);
+                username, company, location, email, publicRepos, followers, following, createdAt);
     }
 
     public List<String> getRawValues() {
@@ -69,7 +73,7 @@ public class User {
 
     public List<String> getRawValues(boolean canBeNull) {
         List<String> values = Arrays.asList(
-                id, avatarUrl, url,
+                id, username, avatarUrl, url,
                 name, company, location,
                 email, publicRepos.toString(), followers.toString(),
                 following.toString(), following.toString(),
@@ -82,6 +86,10 @@ public class User {
 
     public String getId() {
         return id;
+    }
+
+    public String getUsername() {
+        return username;
     }
 
     public String getAvatarUrl() {
