@@ -1,5 +1,8 @@
 package profileviewer.api;
 
+import java.util.Arrays;
+import java.util.List;
+
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -34,11 +37,47 @@ public class User {
     @JsonProperty("updated_at")
     private String updatedAt;
 
+    protected User() {
+    }
+
+    public User(String id, String avatarUrl, String url, String name, String company, String location, String email,
+            Integer publicRepos, Integer followers, Integer following, String createdAt, String updatedAt) {
+        this.id = id;
+        this.avatarUrl = avatarUrl;
+        this.url = url;
+        this.name = name;
+        this.company = company;
+        this.location = location;
+        this.email = email;
+        this.publicRepos = publicRepos;
+        this.followers = followers;
+        this.following = following;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+    }
+
     @Override
     public String toString() {
         return String.format(
                 "[User: %s | Company: %s | Location: %s | Email: %s | publicRepos: %d | Followers: %d | Following: %d | Joined at: %s",
                 name, company, location, email, publicRepos, followers, following, createdAt);
+    }
+
+    public List<String> getRawValues() {
+        return this.getRawValues(false);
+    }
+
+    public List<String> getRawValues(boolean canBeNull) {
+        List<String> values = Arrays.asList(
+                id, avatarUrl, url,
+                name, company, location,
+                email, publicRepos.toString(), followers.toString(),
+                following.toString(), following.toString(),
+                createdAt, updatedAt);
+
+        if (canBeNull)
+            return values;
+        return values.stream().map(value -> value == null ? "" : value).toList();
     }
 
     public String getId() {
