@@ -37,7 +37,13 @@ public class UserModel {
 
     public void setUsername(String username) throws IOException, InterruptedException {
         this.username = username;
-        user = client.getUser(username);
-        repos = client.getUserRepos(username);
+        this.user = client.getUser(username);
+        this.repos = client.getUserRepos(username);
+    }
+
+    public void setUser(User newUser) throws IOException, InterruptedException {
+        this.user = newUser;
+        this.username = newUser.getUsername();
+        this.repos = client.getUserRepos(username);
     }
 }

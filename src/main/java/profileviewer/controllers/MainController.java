@@ -1,11 +1,15 @@
 package profileviewer.controllers;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
@@ -17,6 +21,7 @@ import profileviewer.api.Repository;
 import profileviewer.api.User;
 import profileviewer.components.RepositoryInfo;
 import profileviewer.models.UserModel;
+import profileviewer.storage.StorageManager;
 
 public class MainController {
     @FXML
@@ -39,6 +44,8 @@ public class MainController {
 
     private final UserModel userModel = new UserModel("octocat");
 
+    private StorageManager storageManager = new StorageManager();
+
     private List<RepositoryInfo> repos = new ArrayList<>();
 
     public MainController() throws IOException, InterruptedException {
@@ -56,11 +63,6 @@ public class MainController {
         email.setText(String.valueOf(user.getEmail()));
     }
 
-    public void handleSearch() throws IOException, InterruptedException {
-        userModel.setUsername(searchField.getText());
-        this.updateUI();
-    }
-
     private void updateRepositories() throws IOException {
         repos.clear();
 
@@ -70,6 +72,46 @@ public class MainController {
 
         this.repositoriesParent.getChildren().clear();
         this.repositoriesParent.getChildren().addAll(this.repos);
+    }
+
+    public void handleSearch() throws IOException, InterruptedException {
+        userModel.setUsername(searchField.getText());
+        this.updateUI();
+    }
+
+    public void handleSaveUser() {
+        try {
+            storageManager.saveUser(userModel.getUser());
+        } catch (SecurityException e) {
+            Alert alert = new Alert(AlertType.ERROR,
+                    "Failed to create data folder and/or csv file. Does this app have permissions to save data?",
+                    ButtonType.CLOSE);
+            alert.show();
+        } catch (IOException e) {
+            Alert alert = new Alert(AlertType.ERROR,
+                    "Failed to save data.", ButtonType.CLOSE);
+            alert.show();
+        }
+    }
+
+    public void handleLoadUser() {
+        try {
+            userModel.setUser(storageManager.readUsers().get(0));
+            updateUI();
+        } catch (FileNotFoundException e) {
+            Alert alert = new Alert(AlertType.ERROR,
+                    "Failed to find users.csv file.",
+                    ButtonType.CLOSE);
+            alert.show();
+        } catch (InterruptedException e) {
+            Alert alert = new Alert(AlertType.ERROR,
+                    "Failed to retrieve user repository data.", ButtonType.CLOSE);
+            alert.show();
+        } catch (IOException e) {
+            Alert alert = new Alert(AlertType.ERROR,
+                    "Failed to read data.", ButtonType.CLOSE);
+            alert.show();
+        }
     }
 
     private void updateUI() throws IOException {
