@@ -56,7 +56,7 @@ public class UserModel {
                             .between(ZonedDateTime.parse(commit1.getDate()), ZonedDateTime.parse(commit2.getDate())))
                     .toList();
 
-            commits.put(repository.getName(), newestCommits.subList(0, 5));
+            commits.put(repository.getName(), newestCommits.subList(0, Math.min(newestCommits.size(), 5)));
         }
 
         return commits;
