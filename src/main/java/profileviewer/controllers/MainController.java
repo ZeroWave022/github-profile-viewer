@@ -3,7 +3,9 @@ package profileviewer.controllers;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -17,8 +19,10 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import javafx.scene.text.Text;
+import profileviewer.api.Commit;
 import profileviewer.api.Repository;
 import profileviewer.api.User;
+import profileviewer.components.CommitInfo;
 import profileviewer.components.RepositoryInfo;
 import profileviewer.models.UserModel;
 import profileviewer.storage.StorageManager;
@@ -40,13 +44,15 @@ public class MainController {
     private Button searchButton;
 
     @FXML
-    private VBox repositoriesParent;
+    private VBox repositoriesParent, latestCommitsParent;
 
     private final UserModel userModel = new UserModel("octocat");
 
     private StorageManager storageManager = new StorageManager();
 
     private List<RepositoryInfo> repos = new ArrayList<>();
+
+    private HashMap<String, List<Commit>> latestCommits = new HashMap<>();
 
     public MainController() throws IOException, InterruptedException {
     }
@@ -72,6 +78,17 @@ public class MainController {
 
         this.repositoriesParent.getChildren().clear();
         this.repositoriesParent.getChildren().addAll(this.repos);
+    }
+
+    private void updateLatestCommits() throws IOException, InterruptedException {
+        this.latestCommits = userModel.getLatestCommits();
+        this.latestCommitsParent.getChildren().clear();
+
+        for (Map.Entry<String, List<Commit>> entry : latestCommits.entrySet()) {
+            for (Commit commit : entry.getValue()) {
+                this.latestCommitsParent.getChildren().add(new CommitInfo(entry.getKey(), commit));
+            }
+        }
     }
 
     public void handleSearch() throws IOException, InterruptedException {
@@ -114,9 +131,10 @@ public class MainController {
         }
     }
 
-    private void updateUI() throws IOException {
+    private void updateUI() throws IOException, InterruptedException {
         showUserData(userModel.getUser(), userModel.getRepos());
         updateRepositories();
+        updateLatestCommits();
     }
 
     @FXML

@@ -8,7 +8,6 @@
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
@@ -118,43 +117,61 @@
             </Tab>
             <Tab text="Repositories">
                <content>
-                  <VBox fx:id="repositoriesParent" prefHeight="480.0" prefWidth="640.0">
-                     <children>
-                        <ScrollPane>
-                           <content>
-                              <VBox fx:id="repositoriesParent" alignment="CENTER" prefWidth="638.0">
+                  <ScrollPane fitToWidth="true">
+                     <content>
+                        <VBox fx:id="repositoriesParent" spacing="15.0">
+                           <children>
+                              <VBox alignment="CENTER" spacing="5.0">
                                  <children>
-                                    <VBox alignment="CENTER" spacing="5.0">
+                                    <Text fx:id="nameText" strokeType="OUTSIDE" strokeWidth="0.0" text="Repository Name">
+                                       <font>
+                                          <Font name="System Bold" size="18.0" />
+                                       </font>
+                                    </Text>
+                                    <HBox alignment="CENTER" spacing="5.0">
+                                       <VBox.margin>
+                                          <Insets />
+                                       </VBox.margin>
                                        <children>
-                                          <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Repository Name">
-                                             <font>
-                                                <Font name="System Bold" size="18.0" />
-                                             </font>
-                                          </Text>
-                                          <HBox alignment="CENTER" spacing="5.0">
-                                             <VBox.margin>
-                                                <Insets />
-                                             </VBox.margin>
-                                             <children>
-                                                <SVGPath content="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" fill="TRANSPARENT" stroke="BLACK" strokeWidth="2.0" />
-                                                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="X" />
-                                             </children>
-                                          </HBox>
-                                          <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Forks: " />
-                                          <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Language:" />
+                                          <SVGPath content="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" fill="TRANSPARENT" stroke="BLACK" strokeWidth="2.0" />
+                                          <Text fx:id="starText" strokeType="OUTSIDE" strokeWidth="0.0" text="X" />
                                        </children>
-                                    </VBox>
+                                    </HBox>
+                                    <Text fx:id="forksText" strokeType="OUTSIDE" strokeWidth="0.0" text="Forks: " />
+                                    <Text fx:id="languageText" strokeType="OUTSIDE" strokeWidth="0.0" text="Language:" />
                                  </children>
                               </VBox>
-                           </content>
-                        </ScrollPane>
-                     </children>
-                  </VBox>
+                           </children></VBox>
+                     </content>
+                     <padding>
+                        <Insets bottom="15.0" top="15.0" />
+                     </padding></ScrollPane>
                </content>
             </Tab>
             <Tab text="Latest Commits">
                <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+                  <ScrollPane fitToWidth="true">
+                     <content>
+                        <VBox fx:id="latestCommitsParent" spacing="15.0">
+                           <children>
+                              <VBox alignment="TOP_CENTER" prefHeight="100.0" spacing="5.0">
+                                 <children>
+                                    <Text fx:id="repoText" strokeType="OUTSIDE" strokeWidth="0.0" text="In Repository Name">
+                                       <font>
+                                          <Font name="System Bold" size="18.0" />
+                                       </font>
+                                    </Text>
+                                    <Text fx:id="idText" strokeType="OUTSIDE" strokeWidth="0.0" text="Commit ID:" />
+                                    <Text fx:id="messageText" strokeType="OUTSIDE" strokeWidth="0.0" text="Message:" />
+                                    <Text fx:id="verifiedText" strokeType="OUTSIDE" strokeWidth="0.0" text="Verified:" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </VBox>
+                     </content>
+                     <padding>
+                        <Insets bottom="15.0" top="15.0" />
+                     </padding></ScrollPane>
                </content>
             </Tab>
          </tabs>

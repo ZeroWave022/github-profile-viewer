@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<fx:root alignment="TOP_CENTER" prefHeight="100.0" spacing="5.0" type="VBox" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Text fx:id="repoText" strokeType="OUTSIDE" strokeWidth="0.0" text="In Repository Name">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+      </Text>
+      <Text fx:id="idText" strokeType="OUTSIDE" strokeWidth="0.0" text="Commit ID:" />
+      <Text fx:id="messageText" strokeType="OUTSIDE" strokeWidth="0.0" text="Message:" />
+      <Text fx:id="verifiedText" strokeType="OUTSIDE" strokeWidth="0.0" text="Verified:" />
+   </children>
+</fx:root>
