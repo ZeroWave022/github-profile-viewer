@@ -1,9 +1,13 @@
 package profileviewer.models;
 
 import java.io.IOException;
+import java.time.ZonedDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.HashMap;
 import java.util.List;
 
 import profileviewer.api.APIClient;
+import profileviewer.api.Commit;
 import profileviewer.api.Repository;
 import profileviewer.api.User;
 
@@ -33,6 +37,29 @@ public class UserModel {
 
     public String getUsername() {
         return username;
+    }
+
+    public HashMap<String, List<Commit>> getLatestCommits() throws IOException, InterruptedException {
+        List<Repository> newestRepos = repos
+                .stream()
+                .sorted((repo1, repo2) -> (int) ChronoUnit.SECONDS
+                        .between(ZonedDateTime.parse(repo1.getUpdatedAt()), ZonedDateTime.parse(repo2.getUpdatedAt())))
+                .toList();
+
+        HashMap<String, List<Commit>> commits = new HashMap<>();
+
+        for (Repository repository : newestRepos.subList(0, 5)) {
+            List<Commit> repoCommits = client.getRepoCommits(username, repository.getName());
+            List<Commit> newestCommits = repoCommits
+                    .stream()
+                    .sorted((commit1, commit2) -> (int) ChronoUnit.SECONDS
+                            .between(ZonedDateTime.parse(commit1.getDate()), ZonedDateTime.parse(commit2.getDate())))
+                    .toList();
+
+            commits.put(repository.getName(), newestCommits.subList(0, 5));
+        }
+
+        return commits;
     }
 
     public void setUsername(String username) throws IOException, InterruptedException {

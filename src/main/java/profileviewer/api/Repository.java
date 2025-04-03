@@ -5,7 +5,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Repository {
-    @JsonProperty("full_name")
     private String name;
 
     @JsonProperty("html_url")
@@ -20,6 +19,12 @@ public class Repository {
     private Integer forks;
 
     private String language;
+
+    @JsonProperty("created_at")
+    private String createdAt;
+
+    @JsonProperty("updated_at")
+    private String updatedAt;
 
     @Override
     public String toString() {
@@ -49,5 +54,13 @@ public class Repository {
 
     public String getLanguage() {
         return language;
+    }
+
+    public String getCreatedAt() {
+        return createdAt;
+    }
+
+    public String getUpdatedAt() {
+        return updatedAt;
     }
 }

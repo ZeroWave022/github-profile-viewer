@@ -50,6 +50,19 @@ public class APIClient {
         });
     }
 
+    public List<Commit> getRepoCommits(String owner, String repo) throws IOException, InterruptedException {
+        URI uri = URI.create(String.format("https://api.github.com/repos/%s/%s/commits", owner, repo));
+        HttpRequest request = HttpRequest
+                .newBuilder(uri)
+                .headers(headers)
+                .GET()
+                .build();
+        HttpResponse<String> response = this.client.send(request, BodyHandlers.ofString());
+
+        return mapper.readValue(response.body(), new TypeReference<List<Commit>>() {
+        });
+    }
+
     public static void main(String[] args) throws IOException, InterruptedException {
         APIClient api = new APIClient();
         String username = "ZeroWave022";
