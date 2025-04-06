@@ -13,9 +13,12 @@ import profileviewer.api.User;
 
 public class UserModel {
     private final APIClient client = new APIClient();
-    private User user;
-    private List<Repository> repos;
+
     private String username;
+
+    private User user;
+
+    private List<Repository> repos;
 
     public UserModel(String username) throws IOException, InterruptedException {
         this.username = username;

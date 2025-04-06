@@ -5,7 +5,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Repository {
-    private String name;
+    private String name, language;
+
+    private Integer size;
 
     @JsonProperty("html_url")
     private String url;
@@ -13,12 +15,8 @@ public class Repository {
     @JsonProperty("stargazers_count")
     private Integer stargazers;
 
-    private Integer size;
-
     @JsonProperty("forks_count")
     private Integer forks;
-
-    private String language;
 
     @JsonProperty("created_at")
     private String createdAt;

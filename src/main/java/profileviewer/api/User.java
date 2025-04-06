@@ -8,7 +8,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class User {
-    private String id;
+    private String id, name, company, location, email;
+
+    private Integer followers, following;
 
     @JsonProperty("login")
     private String username;
@@ -19,20 +21,8 @@ public class User {
     @JsonProperty("html_url")
     private String url;
 
-    private String name;
-
-    private String company;
-
-    private String location;
-
-    private String email;
-
     @JsonProperty("public_repos")
     private Integer publicRepos;
-
-    private Integer followers;
-
-    private Integer following;
 
     @JsonProperty("created_at")
     private String createdAt;
