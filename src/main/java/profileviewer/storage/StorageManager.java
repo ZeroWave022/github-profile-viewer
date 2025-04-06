@@ -17,7 +17,7 @@ public class StorageManager {
     private static final List<String> COLUMN_NAMES = List.of("id", "username", "avatarUrl", "url",
             "name", "company", "location",
             "email", "publicRepos", "followers",
-            "following", "following", "createdAt", "updatedAt");
+            "following", "createdAt", "updatedAt");
 
     public void saveUser(User user) throws IOException {
         File userFile = new File("./data/users.csv");
