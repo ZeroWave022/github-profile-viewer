@@ -43,10 +43,12 @@ public class User {
     protected User() {
     }
 
-    public User(String id, String username, String avatarUrl, String url, String name, String company, String location,
-            String email,
-            Integer publicRepos, Integer followers, Integer following, String createdAt, String updatedAt) {
+    public User(String id, String username, String avatarUrl, String url,
+            String name, String company, String location,
+            String email, Integer publicRepos, Integer followers,
+            Integer following, String createdAt, String updatedAt) {
         this.id = id;
+        this.username = username;
         this.avatarUrl = avatarUrl;
         this.url = url;
         this.name = name;
@@ -63,7 +65,7 @@ public class User {
     @Override
     public String toString() {
         return String.format(
-                "[User: %s | Company: %s | Location: %s | Email: %s | publicRepos: %d | Followers: %d | Following: %d | Joined at: %s",
+                "[User: %s | Company: %s | Location: %s | Email: %s | publicRepos: %d | Followers: %d | Following: %d | Joined at: %s]",
                 username, company, location, email, publicRepos, followers, following, createdAt);
     }
 
@@ -75,9 +77,9 @@ public class User {
         List<String> values = Arrays.asList(
                 id, username, avatarUrl, url,
                 name, company, location,
-                email, publicRepos.toString(), followers.toString(),
-                following.toString(), following.toString(),
-                createdAt, updatedAt);
+                email, publicRepos != null ? publicRepos.toString() : null,
+                followers != null ? followers.toString() : null,
+                following != null ? following.toString() : null, createdAt, updatedAt);
 
         if (canBeNull)
             return values;
