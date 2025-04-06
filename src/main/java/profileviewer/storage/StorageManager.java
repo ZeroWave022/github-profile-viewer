@@ -14,7 +14,7 @@ import profileviewer.api.APIClient;
 import profileviewer.api.User;
 
 public class StorageManager {
-    private static final List<String> COLUMN_NAMES = List.of("id", "username", "avatarUrl", "url",
+    public static final List<String> COLUMN_NAMES = List.of("id", "username", "avatarUrl", "url",
             "name", "company", "location",
             "email", "publicRepos", "followers",
             "following", "createdAt", "updatedAt");
