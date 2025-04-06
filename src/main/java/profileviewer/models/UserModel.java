@@ -48,7 +48,7 @@ public class UserModel {
 
         HashMap<String, List<Commit>> commits = new HashMap<>();
 
-        for (Repository repository : newestRepos.subList(0, 5)) {
+        for (Repository repository : newestRepos.subList(0, Math.min(newestRepos.size(), 5))) {
             List<Commit> repoCommits = client.getRepoCommits(username, repository.getName());
             List<Commit> newestCommits = repoCommits
                     .stream()

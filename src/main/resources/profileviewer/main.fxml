@@ -119,7 +119,7 @@
                <content>
                   <ScrollPane fitToWidth="true">
                      <content>
-                        <VBox fx:id="repositoriesParent" spacing="15.0">
+                        <VBox fx:id="repositoriesParent" alignment="CENTER" spacing="15.0">
                            <children>
                               <VBox alignment="CENTER" spacing="5.0">
                                  <children>
@@ -152,7 +152,7 @@
                <content>
                   <ScrollPane fitToWidth="true">
                      <content>
-                        <VBox fx:id="latestCommitsParent" spacing="15.0">
+                        <VBox fx:id="latestCommitsParent" alignment="CENTER" spacing="15.0">
                            <children>
                               <VBox alignment="TOP_CENTER" prefHeight="100.0" spacing="5.0">
                                  <children>

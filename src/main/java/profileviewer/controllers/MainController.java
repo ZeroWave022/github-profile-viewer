@@ -18,6 +18,8 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import profileviewer.api.Commit;
 import profileviewer.api.Repository;
@@ -77,12 +79,27 @@ public class MainController {
         }
 
         this.repositoriesParent.getChildren().clear();
-        this.repositoriesParent.getChildren().addAll(this.repos);
+        if (this.repos.isEmpty()) {
+            Text emptyText = new Text();
+            emptyText.setFont(Font.font("system", FontWeight.BOLD, 18));
+            emptyText.setText("No repositories found");
+            this.repositoriesParent.getChildren().add(emptyText);
+        } else {
+            this.repositoriesParent.getChildren().addAll(this.repos);
+        }
     }
 
     private void updateLatestCommits() throws IOException, InterruptedException {
         this.latestCommits = userModel.getLatestCommits();
         this.latestCommitsParent.getChildren().clear();
+
+        if (this.latestCommits.isEmpty()) {
+            Text emptyText = new Text();
+            emptyText.setFont(Font.font("system", FontWeight.BOLD, 18));
+            emptyText.setText("No commits in personal repositories found");
+            this.latestCommitsParent.getChildren().add(emptyText);
+            return;
+        }
 
         for (Map.Entry<String, List<Commit>> entry : latestCommits.entrySet()) {
             for (Commit commit : entry.getValue()) {
