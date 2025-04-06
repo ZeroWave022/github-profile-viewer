@@ -6,6 +6,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.net.http.HttpResponse.BodyHandlers;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 
@@ -59,8 +60,12 @@ public class APIClient {
                 .build();
         HttpResponse<String> response = this.client.send(request, BodyHandlers.ofString());
 
-        return mapper.readValue(response.body(), new TypeReference<List<Commit>>() {
-        });
+        try {
+            return mapper.readValue(response.body(), new TypeReference<List<Commit>>() {
+            });
+        } catch (Exception e) {
+            return new ArrayList<>();
+        }
     }
 
     public static void main(String[] args) throws IOException, InterruptedException {

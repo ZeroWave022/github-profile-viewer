@@ -32,10 +32,10 @@
                                  <children>
                                     <Label text="GitHub username" />
                                     <TextField fx:id="searchField" promptText="Octocat" />
-                                    <Button fx:id="searchButton" mnemonicParsing="false" onAction="#handleSearch" text="Search" />
+                                    <Button mnemonicParsing="false" onAction="#handleSearch" text="Search" />
                                  </children>
                               </VBox>
-                              <ProgressIndicator fx:id="progressIndicator" opacity="0.0" prefHeight="48.0" prefWidth="48.0" />
+                              <ProgressIndicator prefHeight="48.0" prefWidth="48.0" visible="false" />
                            </children>
                         </HBox>
                         <HBox alignment="CENTER" prefHeight="150.0" spacing="15.0">

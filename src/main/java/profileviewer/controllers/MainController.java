@@ -10,9 +10,7 @@ import java.util.Map;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
-import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
-import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.layout.VBox;
@@ -31,9 +29,6 @@ import profileviewer.storage.StorageManager;
 
 public class MainController {
     @FXML
-    private ProgressIndicator progressIndicator;
-
-    @FXML
     private Text username, stars, publicRepos, userLocation, followers, following, joinedAt, email;
 
     @FXML
@@ -43,16 +38,13 @@ public class MainController {
     private TextField searchField;
 
     @FXML
-    private Button searchButton;
-
-    @FXML
     private VBox repositoriesParent, latestCommitsParent;
 
     private final UserModel userModel = new UserModel("octocat");
 
-    private StorageManager storageManager = new StorageManager();
+    private final StorageManager storageManager = new StorageManager();
 
-    private List<RepositoryInfo> repos = new ArrayList<>();
+    private final List<RepositoryInfo> repos = new ArrayList<>();
 
     private HashMap<String, List<Commit>> latestCommits = new HashMap<>();
 
