@@ -7,7 +7,9 @@ import com.fasterxml.jackson.databind.JsonNode;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Commit {
     @JsonProperty("html_url")
-    private String url, sha, message, authorName, date;
+    private String url;
+
+    private String sha, message, authorName, date;
 
     private Boolean verified;
 
