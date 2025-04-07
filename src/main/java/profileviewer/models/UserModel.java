@@ -1,6 +1,7 @@
 package profileviewer.models;
 
 import java.io.IOException;
+import java.net.http.HttpClient;
 import java.time.ZonedDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
@@ -12,7 +13,7 @@ import profileviewer.api.Repository;
 import profileviewer.api.User;
 
 public class UserModel {
-    private final APIClient client = new APIClient();
+    private APIClient client;
 
     private String username;
 
@@ -21,6 +22,11 @@ public class UserModel {
     private List<Repository> repos;
 
     public UserModel(String username) throws IOException, InterruptedException {
+        this(username, new APIClient());
+    }
+
+    public UserModel(String username, APIClient client) throws IOException, InterruptedException {
+        this.client = client;
         this.username = username;
         user = client.getUser(username);
         repos = client.getUserRepos(username);

@@ -1,42 +1,81 @@
 package profileviewer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.anyString;
 
 import java.io.IOException;
+import java.net.URISyntaxException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.junit.jupiter.MockitoExtension;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import profileviewer.api.APIClient;
 import profileviewer.api.Commit;
 import profileviewer.api.Repository;
 import profileviewer.api.User;
 import profileviewer.models.UserModel;
 
+@ExtendWith(MockitoExtension.class)
 public class UserModelTest {
+    @Mock
+    APIClient client;
     UserModel userModel;
+    ObjectMapper mapper = new ObjectMapper();
+
+    User mockUser1, mockUser2;
+    List<Repository> mockUserRepos1, mockUserRepos2;
+    List<Commit> mockRepoCommits;
+
+    private String loadMockData(String pathString) throws IOException, URISyntaxException {
+        Path userReposPath = Paths.get(getClass().getResource(pathString).toURI());
+        return new String(Files.readAllBytes(userReposPath));
+    }
 
     @BeforeEach
-    public void initialize() throws IOException, InterruptedException {
-        userModel = new UserModel("octocat");
-        // Wait a second between each test to allow all API requests to go through,
-        // and avoid API rate limit
-        Thread waitThread = new Thread(() -> {
-            try {
-                Thread.sleep(1000);
-            } catch (Exception e) {
-            }
+    public void initialize() throws IOException, InterruptedException, URISyntaxException {
+        String mockUserData1 = loadMockData("/profileviewer/mock/user-1.json");
+        String mockUserRepos1 = loadMockData("/profileviewer/mock/user-repos-1.json");
+        String mockUserData2 = loadMockData("/profileviewer/mock/user-2.json");
+        String mockUserRepos2 = loadMockData("/profileviewer/mock/user-repos-2.json");
+        String mockRepoCommits = loadMockData("/profileviewer/mock/repo-commits.json");
+
+        this.mockUser1 = mapper.readValue(mockUserData1, new TypeReference<User>() {
         });
-        waitThread.start();
-        waitThread.join();
+        this.mockUser2 = mapper.readValue(mockUserData2, new TypeReference<User>() {
+        });
+        this.mockUserRepos1 = mapper.readValue(mockUserRepos1, new TypeReference<List<Repository>>() {
+        });
+        this.mockUserRepos2 = mapper.readValue(mockUserRepos2, new TypeReference<List<Repository>>() {
+        });
+        this.mockRepoCommits = mapper.readValue(mockRepoCommits, new TypeReference<List<Commit>>() {
+        });
+
+        // When getting user and repos, return the mock data instead.
+        // We will later overwrite this with new data to simulate loading a new user.
+        Mockito.when(this.client.getUser(anyString()))
+                .thenReturn(this.mockUser1);
+        Mockito.when(this.client.getUserRepos(anyString()))
+                .thenReturn(this.mockUserRepos1);
+
+        userModel = new UserModel("octocat", this.client);
     }
 
     @Test
-    public void testConstructor() {
+    public void testConstructor() throws IOException, InterruptedException {
         assertEquals("octocat", userModel.getUsername());
         assertTrue(userModel.getUser() instanceof User);
         assertTrue(userModel.getRepos() instanceof List<Repository>);
@@ -44,6 +83,9 @@ public class UserModelTest {
 
     @Test
     public void testLatestCommits() throws IOException, InterruptedException {
+        Mockito.when(this.client.getRepoCommits(anyString(), anyString()))
+                .thenReturn(this.mockRepoCommits);
+
         HashMap<String, List<Commit>> latestCommits = userModel.getLatestCommits();
 
         assertTrue(latestCommits.values().stream().allMatch((commits) -> commits.size() <= 5));
@@ -56,27 +98,25 @@ public class UserModelTest {
 
     @Test
     public void testSetUsername() throws IOException, InterruptedException {
-        User previousUser = userModel.getUser();
-        List<Repository> previousRepos = userModel.getRepos();
+        Mockito.when(this.client.getUser(anyString()))
+                .thenReturn(mockUser2);
+        Mockito.when(this.client.getUserRepos(anyString()))
+                .thenReturn(mockUserRepos2);
 
         userModel.setUsername("ZeroWave022");
         assertEquals("ZeroWave022", userModel.getUsername());
-        assertNotEquals(previousUser, userModel.getUser());
-        assertNotEquals(previousRepos, userModel.getRepos());
+        assertEquals(mockUser2, userModel.getUser());
+        assertEquals(mockUserRepos2, userModel.getRepos());
     }
 
     @Test
     public void testSetUser() throws IOException, InterruptedException {
-        User previousUser = userModel.getUser();
-        List<Repository> previousRepos = userModel.getRepos();
-        User newUser = new User("123", "ZeroWave022", "https://example.com/photo",
-                "https://example.com", "Name", "Company",
-                "Europe", "email@example.com", 1,
-                100, 50, "2025-01-01T10:00:00Z", "2025-02-01T10:00:00Z");
+        Mockito.when(this.client.getUserRepos(anyString()))
+                .thenReturn(mockUserRepos2);
 
-        userModel.setUser(newUser);
-        assertEquals(newUser, userModel.getUser());
-        assertNotEquals(previousUser.getUsername(), userModel.getUsername());
-        assertNotEquals(previousRepos, userModel.getRepos());
+        userModel.setUser(mockUser2);
+        assertEquals(mockUser2.getUsername(), userModel.getUsername());
+        assertEquals(mockUser2, userModel.getUser());
+        assertEquals(mockUserRepos2, userModel.getRepos());
     }
 }
