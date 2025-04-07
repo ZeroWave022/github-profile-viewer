@@ -25,40 +25,34 @@ public class APIClient {
         this.headers = new String[] { "Accept", "application/vnd.github+json", "Authorization", bearerHeader };
     }
 
-    public User getUser(String username) throws IOException, InterruptedException {
-        URI uri = URI.create(String.format("https://api.github.com/users/%s", username));
+    public HttpResponse<String> sendGetRequest(String url) throws IOException, InterruptedException {
+        URI uri = URI.create(url);
         HttpRequest request = HttpRequest
                 .newBuilder(uri)
                 .headers(headers)
                 .GET()
                 .build();
-        HttpResponse<String> response = this.client.send(request, BodyHandlers.ofString());
+        return this.client.send(request, BodyHandlers.ofString());
+    }
+
+    public User getUser(String username) throws IOException, InterruptedException {
+        HttpResponse<String> response = this.sendGetRequest(String.format("https://api.github.com/users/%s", username));
 
         return mapper.readValue(response.body(), new TypeReference<User>() {
         });
     }
 
     public List<Repository> getUserRepos(String username) throws IOException, InterruptedException {
-        URI uri = URI.create(String.format("https://api.github.com/users/%s/repos", username));
-        HttpRequest request = HttpRequest
-                .newBuilder(uri)
-                .headers(headers)
-                .GET()
-                .build();
-        HttpResponse<String> response = this.client.send(request, BodyHandlers.ofString());
+        HttpResponse<String> response = this
+                .sendGetRequest(String.format("https://api.github.com/users/%s/repos", username));
 
         return mapper.readValue(response.body(), new TypeReference<List<Repository>>() {
         });
     }
 
     public List<Commit> getRepoCommits(String owner, String repo) throws IOException, InterruptedException {
-        URI uri = URI.create(String.format("https://api.github.com/repos/%s/%s/commits", owner, repo));
-        HttpRequest request = HttpRequest
-                .newBuilder(uri)
-                .headers(headers)
-                .GET()
-                .build();
-        HttpResponse<String> response = this.client.send(request, BodyHandlers.ofString());
+        HttpResponse<String> response = this
+                .sendGetRequest(String.format("https://api.github.com/repos/%s/%s/commits", owner, repo));
 
         try {
             return mapper.readValue(response.body(), new TypeReference<List<Commit>>() {

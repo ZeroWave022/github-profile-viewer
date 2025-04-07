@@ -1,7 +1,6 @@
 package profileviewer.models;
 
 import java.io.IOException;
-import java.net.http.HttpClient;
 import java.time.ZonedDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
