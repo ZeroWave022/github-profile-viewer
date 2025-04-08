@@ -98,8 +98,16 @@ public class MainController {
         }
     }
 
-    public void handleSearch() throws IOException, InterruptedException {
-        userModel.setUsername(searchField.getText());
+    public void handleSearch() {
+        try {
+            userModel.setUsername(searchField.getText());
+        } catch (IOException e) {
+            Alert alert = new Alert(AlertType.ERROR, "Failed to search for this user.", ButtonType.CLOSE);
+            alert.show();
+        } catch (InterruptedException e) {
+            Alert alert = new Alert(AlertType.ERROR, "HTTP request was interrupted. Please try again.", ButtonType.OK);
+            alert.show();
+        }
         this.updateUI();
     }
 
@@ -138,10 +146,18 @@ public class MainController {
         }
     }
 
-    private void updateUI() throws IOException, InterruptedException {
-        showUserData(userModel.getUser(), userModel.getRepos());
-        updateRepositories();
-        updateLatestCommits();
+    private void updateUI() {
+        try {
+            showUserData(userModel.getUser(), userModel.getRepos());
+            updateRepositories();
+            updateLatestCommits();
+        } catch (IOException e) {
+            Alert alert = new Alert(AlertType.ERROR, "Failed to retrieve data for this user.", ButtonType.CLOSE);
+            alert.show();
+        } catch (InterruptedException e) {
+            Alert alert = new Alert(AlertType.ERROR, "HTTP request was interrupted. Please try again.", ButtonType.OK);
+            alert.show();
+        }
     }
 
     @FXML
