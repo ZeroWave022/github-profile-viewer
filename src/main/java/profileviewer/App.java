@@ -6,6 +6,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 public class App extends Application {
@@ -17,6 +18,7 @@ public class App extends Application {
         scene = new Scene(loadFXML("menu"), 640, 480);
         stage.setTitle("GitHub Profile Viewer");
         stage.setScene(scene);
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/profileviewer/images/github.png")));
         stage.show();
     }
 
