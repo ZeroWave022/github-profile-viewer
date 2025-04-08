@@ -46,8 +46,6 @@ public class MainController {
 
     private final List<RepositoryInfo> repos = new ArrayList<>();
 
-    private HashMap<String, List<Commit>> latestCommits = new HashMap<>();
-
     public MainController() throws IOException, InterruptedException {
     }
 
@@ -82,10 +80,10 @@ public class MainController {
     }
 
     private void updateLatestCommits() throws IOException, InterruptedException {
-        this.latestCommits = userModel.getLatestCommits();
+        HashMap<String, List<Commit>> latestCommits = userModel.getLatestCommits();
         this.latestCommitsParent.getChildren().clear();
 
-        if (this.latestCommits.isEmpty()) {
+        if (latestCommits.isEmpty()) {
             Text emptyText = new Text();
             emptyText.setFont(Font.font("system", FontWeight.BOLD, 18));
             emptyText.setText("No commits in personal repositories found");
