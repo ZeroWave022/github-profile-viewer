@@ -40,7 +40,8 @@ public class StorageManagerTest {
 
     @Test
     public void testLoadUser() throws IOException {
-        new File("./data/users.csv").delete();
+        new File("./data").mkdir();
+        new File("./data/users.csv").createNewFile();
         String userValues = String.join(",", user.getRawValues());
 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter("./data/users.csv"))) {
