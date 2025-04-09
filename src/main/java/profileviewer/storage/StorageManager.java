@@ -20,7 +20,8 @@ public class StorageManager implements IStorageManager {
         boolean fileExists = userFile.exists();
 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(userFile, fileExists))) {
-            String userData = String.join(",", user.getRawValues());
+            List<String> valuesToSave = user.getRawValues().stream().map((value) -> value.replace(",", "")).toList();
+            String userData = String.join(",", valuesToSave);
             if (!fileExists) {
                 writer.write(String.join(",", COLUMN_NAMES));
             }
