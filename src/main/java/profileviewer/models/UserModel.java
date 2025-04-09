@@ -1,7 +1,7 @@
 package profileviewer.models;
 
 import java.io.IOException;
-import java.time.ZonedDateTime;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -51,8 +51,8 @@ public class UserModel {
     public List<Map.Entry<String, List<Commit>>> getLatestCommits() throws IOException, InterruptedException {
         List<Repository> newestRepos = repos
                 .stream()
-                .sorted((repo1, repo2) -> ZonedDateTime.parse(repo1.getUpdatedAt())
-                        .compareTo(ZonedDateTime.parse(repo2.getUpdatedAt())))
+                .sorted((repo1, repo2) -> Instant.parse(repo1.getUpdatedAt())
+                        .compareTo(Instant.parse(repo2.getUpdatedAt())))
                 .toList();
 
         List<Map.Entry<String, List<Commit>>> commits = new ArrayList<>();
@@ -63,8 +63,8 @@ public class UserModel {
             List<Commit> newestCommits = repoCommits
                     .stream()
                     .filter((commit) -> commit.getAuthorName().equals(authorName))
-                    .sorted((commit1, commit2) -> ZonedDateTime.parse(commit1.getDate())
-                            .compareTo(ZonedDateTime.parse(commit2.getDate())))
+                    .sorted((commit1, commit2) -> Instant.parse(commit1.getDate())
+                            .compareTo(Instant.parse(commit2.getDate())))
                     .toList();
 
             SimpleEntry<String, List<Commit>> newEntry = new SimpleEntry<>(repository.getName(),
