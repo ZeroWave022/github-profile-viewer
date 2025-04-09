@@ -1,0 +1,77 @@
+@startuml GitHub Profile Viewer UML Class Diagram
+scale 2
+
+class Commit {
+    - url: String
+    - sha: String
+    - message: String
+    - authorName: String
+    - date: String
+    - verified: Boolean
+
+    - unpackCommit(commit: JsonNode)
+}
+
+note left of Commit::unpackCommit
+    Used by Jackson when processing
+    commit data from the GitHub API
+end note
+
+class Repository {
+    - name: String
+    - language: String
+    - size: Integer
+    - url: String
+    - stargazers: Integer
+    - forks: Integer
+    - createdAt: String
+    - updatedAt: String
+}
+
+class User {
+    - id: String
+    - name: String
+    - company: String
+    - location: String
+    - email: String
+    - followers: Integer
+    - following: Integer
+    - username: String
+    - avatarUrl: String
+    - url: String
+    - publicRepos: Integer
+    - createdAt: String
+    - updatedAt: String
+}
+
+interface IAPIClient {
+    + sendGetRequest(url: String): java.net.http.HttpResponse<String>
+}
+
+class APIClient {
+    - client: java.net.http.HttpClient
+    - headers: String[]
+    - mapper: com.fasterxml.jackson.databind.ObjectMapper
+
+    + getUser(username: String): User
+    + getUserRepos(username: String): List<Repository>
+    + getRepoCommits(owner: String, repo: String) List<Commit>
+}
+
+interface IStorageManager {
+    + COLUMN_NAMES: List<String>
+
+    + saveUser(user: User)
+    + readUsers()
+}
+
+class StorageManager
+
+IAPIClient <|.. APIClient
+APIClient --> Repository
+APIClient --> Commit
+APIClient --> User
+
+IStorageManager <|.. StorageManager
+
+@enduml
