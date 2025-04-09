@@ -102,11 +102,14 @@ public class MainController {
         try {
             userModel.setUsername(searchField.getText());
         } catch (IOException e) {
-            Alert alert = new Alert(AlertType.ERROR, "Failed to search for this user.", ButtonType.CLOSE);
-            alert.show();
+            showErrorAlert("API error", "Failed to search for this user.", ButtonType.CLOSE);
+            e.printStackTrace();
         } catch (InterruptedException e) {
-            Alert alert = new Alert(AlertType.ERROR, "HTTP request was interrupted. Please try again.", ButtonType.OK);
-            alert.show();
+            showErrorAlert("API error", "HTTP request was interrupted. Please try again.", ButtonType.OK);
+            e.printStackTrace();
+        } catch (Exception e) {
+            showErrorAlert();
+            e.printStackTrace();
         }
         this.updateUI();
     }
@@ -115,14 +118,16 @@ public class MainController {
         try {
             storageManager.saveUser(userModel.getUser());
         } catch (SecurityException e) {
-            Alert alert = new Alert(AlertType.ERROR,
+            showErrorAlert("File system permission error",
                     "Failed to create data folder and/or csv file. Does this app have permissions to save data?",
                     ButtonType.CLOSE);
-            alert.show();
+            e.printStackTrace();
         } catch (IOException e) {
-            Alert alert = new Alert(AlertType.ERROR,
-                    "Failed to save data.", ButtonType.CLOSE);
-            alert.show();
+            showErrorAlert("User data saving error", "Failed to save data.", ButtonType.CLOSE);
+            e.printStackTrace();
+        } catch (Exception e) {
+            showErrorAlert();
+            e.printStackTrace();
         }
     }
 
@@ -131,18 +136,20 @@ public class MainController {
             userModel.setUser(storageManager.readUsers().get(0));
             updateUI();
         } catch (FileNotFoundException e) {
-            Alert alert = new Alert(AlertType.ERROR,
-                    "Failed to find users.csv file.",
-                    ButtonType.CLOSE);
-            alert.show();
-        } catch (InterruptedException e) {
-            Alert alert = new Alert(AlertType.ERROR,
-                    "Failed to retrieve user repository data.", ButtonType.CLOSE);
-            alert.show();
+            showErrorAlert("File not found", "Failed to find users.csv file.", ButtonType.CLOSE);
+            e.printStackTrace();
         } catch (IOException e) {
-            Alert alert = new Alert(AlertType.ERROR,
-                    "Failed to read data.", ButtonType.CLOSE);
-            alert.show();
+            showErrorAlert("User data load error", "Failed to read data.", ButtonType.CLOSE);
+            e.printStackTrace();
+        } catch (InterruptedException e) {
+            showErrorAlert("User data load error",
+                    "Failed to retrieve user repository data. HTTP request was interrupted. Please try again.",
+                    ButtonType.CLOSE);
+            e.printStackTrace();
+
+        } catch (Exception e) {
+            showErrorAlert();
+            e.printStackTrace();
         }
     }
 
@@ -152,12 +159,27 @@ public class MainController {
             updateRepositories();
             updateLatestCommits();
         } catch (IOException e) {
-            Alert alert = new Alert(AlertType.ERROR, "Failed to retrieve data for this user.", ButtonType.CLOSE);
-            alert.show();
+            showErrorAlert("API error", "Failed to retrieve data for this user.", ButtonType.CLOSE);
+            e.printStackTrace();
         } catch (InterruptedException e) {
-            Alert alert = new Alert(AlertType.ERROR, "HTTP request was interrupted. Please try again.", ButtonType.OK);
-            alert.show();
+            showErrorAlert("API error", "HTTP request was interrupted. Please try again.", ButtonType.OK);
+            e.printStackTrace();
+        } catch (Exception e) {
+            showErrorAlert();
+            e.printStackTrace();
         }
+    }
+
+    private void showErrorAlert() {
+        showErrorAlert("Unknown error",
+                "Something went wrong. You may consult the console error log for more details.",
+                ButtonType.CLOSE);
+    }
+
+    private void showErrorAlert(String header, String content, ButtonType buttonType) {
+        Alert alert = new Alert(AlertType.ERROR, content, buttonType);
+        alert.setHeaderText(header);
+        alert.show();
     }
 
     @FXML
