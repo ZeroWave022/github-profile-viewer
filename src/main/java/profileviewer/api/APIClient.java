@@ -13,7 +13,7 @@ import java.util.Properties;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-public class APIClient {
+public class APIClient implements IAPIClient {
     final private HttpClient client = HttpClient.newHttpClient();
     final private String[] headers;
     final private ObjectMapper mapper = new ObjectMapper();
