@@ -99,6 +99,9 @@ public class MainController {
     }
 
     public void handleSearch() {
+        if (searchField.getText() == null || searchField.getText().isEmpty())
+            return;
+
         try {
             userModel.setUsername(searchField.getText());
         } catch (IOException e) {
@@ -133,7 +136,7 @@ public class MainController {
 
     public void handleLoadUser() {
         try {
-            userModel.setUser(storageManager.readUsers().get(0));
+            userModel.setUser(storageManager.readUsers().getLast());
             updateUI();
         } catch (FileNotFoundException e) {
             showErrorAlert("File not found", "Failed to find users.csv file.", ButtonType.CLOSE);
