@@ -28,7 +28,7 @@ import profileviewer.storage.StorageManager;
 
 public class MainController {
     @FXML
-    private Text username, stars, publicRepos, userLocation, followers, following, joinedAt, email;
+    private Text username, stars, publicRepos, followers, following, userLocation, company, email, joinedAt;
 
     @FXML
     private Circle avatar;
@@ -50,14 +50,15 @@ public class MainController {
 
     private void showUserData(User user, List<Repository> repos) {
         avatar.setFill(new ImagePattern(new Image(user.getAvatarUrl())));
-        username.setText(user.getName());
+        username.setText(user.getName() != null ? user.getName() : "N/A");
         stars.setText(String.valueOf(repos.stream().mapToInt(r -> r.getStargazers()).sum()));
-        publicRepos.setText(String.valueOf(user.getPublicRepos()));
-        userLocation.setText(user.getLocation());
-        followers.setText(String.valueOf(user.getFollowers()));
-        following.setText(String.valueOf(user.getFollowing()));
-        joinedAt.setText(String.valueOf(user.getCreatedAt()));
-        email.setText(String.valueOf(user.getEmail()));
+        publicRepos.setText(user.getPublicRepos() != null ? String.valueOf(user.getPublicRepos()) : "N/A");
+        followers.setText(user.getFollowers() != null ? String.valueOf(user.getFollowers()) : "N/A");
+        following.setText(user.getFollowing() != null ? String.valueOf(user.getFollowing()) : "N/A");
+        userLocation.setText(user.getLocation() != null ? user.getLocation() : "N/A");
+        company.setText(user.getCompany() != null ? user.getCompany() : "N/A");
+        email.setText(user.getEmail() != null ? String.valueOf(user.getEmail()) : "N/A");
+        joinedAt.setText(String.valueOf(user.getReadableCreatedAt()));
     }
 
     private void updateRepositories() throws IOException {

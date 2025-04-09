@@ -1,7 +1,10 @@
 package profileviewer.api;
 
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -78,6 +81,14 @@ public class User {
 
     public String getId() {
         return id;
+    }
+
+    public String getReadableCreatedAt() {
+        if (getCreatedAt() == null)
+            return "N/A";
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm, dd MMMM yyyy '(UTC)'")
+                .withLocale(Locale.of("en", "GB"));
+        return ZonedDateTime.parse(getCreatedAt()).format(formatter);
     }
 
     public String getUsername() {
