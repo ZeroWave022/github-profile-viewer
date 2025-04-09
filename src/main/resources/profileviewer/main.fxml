@@ -38,7 +38,7 @@
                               <ProgressIndicator prefHeight="48.0" prefWidth="48.0" visible="false" />
                            </children>
                         </HBox>
-                        <HBox alignment="CENTER" prefHeight="150.0" spacing="15.0">
+                        <HBox alignment="CENTER" prefHeight="250.0" spacing="25.0">
                            <children>
                               <VBox alignment="CENTER" spacing="5.0">
                                  <children>
@@ -66,12 +66,6 @@
                                     </HBox>
                                     <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
                                        <children>
-                                          <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Location:" />
-                                          <Text fx:id="userLocation" strokeType="OUTSIDE" strokeWidth="0.0" text="N/A" />
-                                       </children>
-                                    </HBox>
-                                    <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
-                                       <children>
                                           <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Followers:" />
                                           <Text fx:id="followers" strokeType="OUTSIDE" strokeWidth="0.0" text="N/A" />
                                        </children>
@@ -84,14 +78,26 @@
                                     </HBox>
                                     <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
                                        <children>
-                                          <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Joined at:" />
-                                          <Text fx:id="joinedAt" strokeType="OUTSIDE" strokeWidth="0.0" text="N/A" />
+                                          <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Location:" />
+                                          <Text fx:id="userLocation" strokeType="OUTSIDE" strokeWidth="0.0" text="N/A" />
+                                       </children>
+                                    </HBox>
+                                    <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
+                                       <children>
+                                          <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Company:" />
+                                          <Text fx:id="company" strokeType="OUTSIDE" strokeWidth="0.0" text="N/A" />
                                        </children>
                                     </HBox>
                                     <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
                                        <children>
                                           <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Email:" />
                                           <Text fx:id="email" strokeType="OUTSIDE" strokeWidth="0.0" text="N/A" />
+                                       </children>
+                                    </HBox>
+                                    <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
+                                       <children>
+                                          <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Joined at:" />
+                                          <Text fx:id="joinedAt" strokeType="OUTSIDE" strokeWidth="0.0" text="N/A" />
                                        </children>
                                     </HBox>
                                  </children>
