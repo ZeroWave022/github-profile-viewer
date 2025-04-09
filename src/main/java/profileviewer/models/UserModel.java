@@ -51,20 +51,20 @@ public class UserModel {
     public List<Map.Entry<String, List<Commit>>> getLatestCommits() throws IOException, InterruptedException {
         List<Repository> newestRepos = repos
                 .stream()
-                .sorted((repo1, repo2) -> Instant.parse(repo1.getUpdatedAt())
-                        .compareTo(Instant.parse(repo2.getUpdatedAt())))
+                .sorted((repo1, repo2) -> Instant.parse(repo2.getUpdatedAt())
+                        .compareTo(Instant.parse(repo1.getUpdatedAt())))
                 .toList();
 
         List<Map.Entry<String, List<Commit>>> commits = new ArrayList<>();
 
         for (Repository repository : newestRepos.subList(0, Math.min(newestRepos.size(), 5))) {
             List<Commit> repoCommits = client.getRepoCommits(username, repository.getName());
-            String authorName = this.user.getName() == null ? this.user.getUsername() : this.user.getName();
             List<Commit> newestCommits = repoCommits
                     .stream()
-                    .filter((commit) -> commit.getAuthorName().equals(authorName))
-                    .sorted((commit1, commit2) -> Instant.parse(commit1.getDate())
-                            .compareTo(Instant.parse(commit2.getDate())))
+                    .filter((commit) -> commit.getAuthorName().equals(user.getUsername())
+                            || commit.getAuthorName().equals(user.getName()))
+                    .sorted((commit1, commit2) -> Instant.parse(commit2.getDate())
+                            .compareTo(Instant.parse(commit1.getDate())))
                     .toList();
 
             SimpleEntry<String, List<Commit>> newEntry = new SimpleEntry<>(repository.getName(),
