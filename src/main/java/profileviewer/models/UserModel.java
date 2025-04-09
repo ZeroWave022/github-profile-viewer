@@ -2,9 +2,10 @@ package profileviewer.models;
 
 import java.io.IOException;
 import java.time.ZonedDateTime;
-import java.time.temporal.ChronoUnit;
-import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.AbstractMap.SimpleEntry;
 
 import profileviewer.api.APIClient;
 import profileviewer.api.Commit;
@@ -47,14 +48,14 @@ public class UserModel {
         return username;
     }
 
-    public HashMap<String, List<Commit>> getLatestCommits() throws IOException, InterruptedException {
+    public List<Map.Entry<String, List<Commit>>> getLatestCommits() throws IOException, InterruptedException {
         List<Repository> newestRepos = repos
                 .stream()
-                .sorted((repo1, repo2) -> (int) ChronoUnit.SECONDS
-                        .between(ZonedDateTime.parse(repo1.getUpdatedAt()), ZonedDateTime.parse(repo2.getUpdatedAt())))
+                .sorted((repo1, repo2) -> ZonedDateTime.parse(repo1.getUpdatedAt())
+                        .compareTo(ZonedDateTime.parse(repo2.getUpdatedAt())))
                 .toList();
 
-        HashMap<String, List<Commit>> commits = new HashMap<>();
+        List<Map.Entry<String, List<Commit>>> commits = new ArrayList<>();
 
         for (Repository repository : newestRepos.subList(0, Math.min(newestRepos.size(), 5))) {
             List<Commit> repoCommits = client.getRepoCommits(username, repository.getName());
@@ -62,11 +63,14 @@ public class UserModel {
             List<Commit> newestCommits = repoCommits
                     .stream()
                     .filter((commit) -> commit.getAuthorName().equals(authorName))
-                    .sorted((commit1, commit2) -> (int) ChronoUnit.SECONDS
-                            .between(ZonedDateTime.parse(commit1.getDate()), ZonedDateTime.parse(commit2.getDate())))
+                    .sorted((commit1, commit2) -> ZonedDateTime.parse(commit1.getDate())
+                            .compareTo(ZonedDateTime.parse(commit2.getDate())))
                     .toList();
 
-            commits.put(repository.getName(), newestCommits.subList(0, Math.min(newestCommits.size(), 5)));
+            SimpleEntry<String, List<Commit>> newEntry = new SimpleEntry<>(repository.getName(),
+                    newestCommits.subList(0, Math.min(newestCommits.size(), 5)));
+
+            commits.add(newEntry);
         }
 
         return commits;

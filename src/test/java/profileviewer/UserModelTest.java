@@ -12,6 +12,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -86,14 +87,14 @@ public class UserModelTest {
         Mockito.when(this.client.getRepoCommits(anyString(), anyString()))
                 .thenReturn(this.mockRepoCommits);
 
-        HashMap<String, List<Commit>> latestCommits = userModel.getLatestCommits();
+        List<Map.Entry<String, List<Commit>>> latestCommits = userModel.getLatestCommits();
 
-        assertTrue(latestCommits.values().stream().allMatch((commits) -> commits.size() <= 5));
+        assertTrue(latestCommits.stream().allMatch((entry) -> entry.getValue().size() <= 5));
 
         List<Commit> allCommits = new ArrayList<>();
-        latestCommits.values().stream().forEach((commits) -> allCommits.addAll(commits));
+        latestCommits.stream().forEach((entry) -> allCommits.addAll(entry.getValue()));
 
-        assertTrue(allCommits.stream().allMatch((commit) -> commit.getAuthorName() == "The Octocat"));
+        assertTrue(allCommits.stream().allMatch((commit) -> commit.getAuthorName().equals("The Octocat")));
     }
 
     @Test

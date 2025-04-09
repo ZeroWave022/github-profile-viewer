@@ -3,7 +3,6 @@ package profileviewer.controllers;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -80,7 +79,7 @@ public class MainController {
     }
 
     private void updateLatestCommits() throws IOException, InterruptedException {
-        HashMap<String, List<Commit>> latestCommits = userModel.getLatestCommits();
+        List<Map.Entry<String, List<Commit>>> latestCommits = userModel.getLatestCommits();
         this.latestCommitsParent.getChildren().clear();
 
         if (latestCommits.isEmpty()) {
@@ -91,7 +90,7 @@ public class MainController {
             return;
         }
 
-        for (Map.Entry<String, List<Commit>> entry : latestCommits.entrySet()) {
+        for (Map.Entry<String, List<Commit>> entry : latestCommits) {
             for (Commit commit : entry.getValue()) {
                 this.latestCommitsParent.getChildren().add(new CommitInfo(entry.getKey(), commit));
             }
