@@ -23,10 +23,10 @@ public class RepositoryInfo extends VBox {
     }
 
     final public void setRepo(Repository repo) {
-        nameText.setText(repo.getName());
+        nameText.setText(repo.getName() != null ? repo.getName() : "N/A");
         starText.setText(repo.getStargazers().toString());
         forksText.setText("Forks: " + repo.getForks().toString());
-        languageText.setText("Language: " + repo.getLanguage());
+        languageText.setText("Language: " + (repo.getLanguage() != null ? repo.getLanguage() : "N/A"));
     }
 
     public VBox getContainer() {

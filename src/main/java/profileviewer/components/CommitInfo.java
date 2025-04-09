@@ -24,8 +24,8 @@ public class CommitInfo extends VBox {
 
     final public void setCommit(String repoName, Commit commit) {
         repoText.setText("In " + repoName);
-        idText.setText("Commit ID: " + commit.getSha());
-        messageText.setText("Message: " + commit.getMessage());
+        idText.setText("Commit ID: " + (commit.getSha() != null ? commit.getSha() : "N/A"));
+        messageText.setText("Message: " + (commit.getMessage() != null ? commit.getMessage() : "N/A"));
         verifiedText.setText("Verified: " + (commit.getVerified() ? "Yes" : "No"));
     }
 
