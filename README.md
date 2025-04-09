@@ -19,6 +19,16 @@ The second tab is "Repositories". Here, you can see a list of this user's reposi
 The third and last tab is "Latest Commits". Here, a list of this user's latest commits is shown.
 This includes only their own public repositories. At most, the list will show the latest five repositories, and five commits in each of these.
 
+## Class diagram of some of the classes in the project
+
+<details>
+
+<summary>See class diagram</summary>
+
+![UML class diagram for GitHub Profile Viewer](./assets/GitHub%20Profile%20Viewer%20UML%20Class%20Diagram.png)
+
+</details>
+
 ## Questions related to the course
 
 1. What parts of the curriculum are used in the project, and in what way? (For example usage of inheritance, interfaces, delegation, etc.)
