@@ -58,9 +58,10 @@ public class UserModel {
 
         for (Repository repository : newestRepos.subList(0, Math.min(newestRepos.size(), 5))) {
             List<Commit> repoCommits = client.getRepoCommits(username, repository.getName());
+            String authorName = this.user.getName() == null ? this.user.getUsername() : this.user.getName();
             List<Commit> newestCommits = repoCommits
                     .stream()
-                    .filter((commit) -> commit.getAuthorName() == this.user.getName())
+                    .filter((commit) -> commit.getAuthorName().equals(authorName))
                     .sorted((commit1, commit2) -> (int) ChronoUnit.SECONDS
                             .between(ZonedDateTime.parse(commit1.getDate()), ZonedDateTime.parse(commit2.getDate())))
                     .toList();
